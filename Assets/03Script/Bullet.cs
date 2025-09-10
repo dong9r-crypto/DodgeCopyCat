@@ -1,39 +1,40 @@
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 
 public class Bullet : MonoBehaviour
 {
-    public float speed = 8f; //탄알 이동 속력
-    private Rigidbody bulletRigidbody;//이동에 사용할 리지드바디 컴포넌트
-   
-    void Start()
-    {
-        //게임 옵젝에 Rigidbody 컴포넌트를 찾아 bulletRigidbody에 할당
-        bulletRigidbody = GetComponent<Rigidbody>();
-        //리지드바디의 속도 = 앞쪽 방향 * 이동속력
-        bulletRigidbody.linearVelocity = transform.forward * speed;
+    public float speed = 200;
+    private Rigidbody bulletRigidbody;
+    private Vector3 initialDirection;
 
-        //3초 뒤 자신의 게임 옵젝 파괴
-        Destroy(gameObject, 3f);
+    void Awake()
+    {
+        bulletRigidbody = GetComponent<Rigidbody>();
+
+        // 총알의 수명을 5초로 설정합니다.
+        // 이 코드가 총알이 생성된 후 5초가 지나면 파괴되도록 만듭니다.
+        Destroy(gameObject, 7f);
     }
 
-    //트리거 충돌 시 자동으로 실행되는 메서드
-    private void OnTriggerEnter(Collider other)
+    public void SetDirection(Transform target)
     {
-        //충돌한 상대방 게임 오브젝트가 Player 태그를 가진 경우
-        if(other.tag == "Player")
+        transform.LookAt(target);
+        initialDirection = transform.forward;
+        bulletRigidbody.linearVelocity = initialDirection * speed;
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        // 총알이 'Player' 태그를 가진 오브젝트와 겹쳤는지 확인합니다.
+        if (other.CompareTag("Player"))
         {
-            //상대방 게임 오브젝트에서 PlayerController 컴포넌트 가져오기
             PlayerControll playerController = other.GetComponent<PlayerControll>();
-
-
-            //상대방으로부터 PlayerController  컴포넌트를 가져오는 데 성공했다면 
-            if(playerController != null)
+            if (playerController != null)
             {
-                //상대방 PlayerController 컴포넌트의 Die() 메서드 실행
                 playerController.Die();
             }
+
+            // 플레이어에게 닿았을 때 총알을 즉시 파괴합니다.
+            Destroy(gameObject);
         }
     }
 }
