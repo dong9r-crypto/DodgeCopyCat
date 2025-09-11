@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    public float speed = 200;
+    public float speed = 20;
     private Rigidbody bulletRigidbody;
     private Vector3 initialDirection;
 
@@ -10,8 +10,8 @@ public class Bullet : MonoBehaviour
     {
         bulletRigidbody = GetComponent<Rigidbody>();
 
-        // 총알의 수명을 5초로 설정합니다.
-        // 이 코드가 총알이 생성된 후 5초가 지나면 파괴되도록 만듭니다.
+        // 총알의 수명을 7초로 설정
+        // 총알이 생성된 후 7초가 지나면 코드 파괴
         Destroy(gameObject, 7f);
     }
 
@@ -24,7 +24,7 @@ public class Bullet : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        // 총알이 'Player' 태그를 가진 오브젝트와 겹쳤는지 확인합니다.
+        // 총알이 'Player' 태그를 가진 오브젝트와 겹쳤는지 확인
         if (other.CompareTag("Player"))
         {
             PlayerControll playerController = other.GetComponent<PlayerControll>();
@@ -33,7 +33,7 @@ public class Bullet : MonoBehaviour
                 playerController.Die();
             }
 
-            // 플레이어에게 닿았을 때 총알을 즉시 파괴합니다.
+            // 플레이어에게 닿았을 때 총알을 즉시 파괴
             Destroy(gameObject);
         }
     }

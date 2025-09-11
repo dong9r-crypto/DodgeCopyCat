@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlayerControll : MonoBehaviour
 {
     public Rigidbody playerRigidbody; // 속도에 사용할 리지드바디 컴포넌트
-    public float speed = 200; //이동 속력
+    public float speed = 20; //이동 속력
 
     void FixedUpdate()
     {
